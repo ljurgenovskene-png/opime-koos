@@ -1,4 +1,63 @@
-<!DOCTYPE html><html lang="et"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Koos või ilma?</title><style> *{box-sizing:border-box}body{font:18px Arial,sans-serif;background:#f0f4f8;color:#243447;margin:0}header{background:#244b65;color:white;padding:24px;text-align:center}main{max-width:760px;margin:24px auto;padding:16px}article{background:white;border-radius:20px;padding:24px;box-shadow:0 4px 12px #0001}button{display:block;width:100%;padding:16px;margin:12px 0;border:1px solid #ccd5df;border-radius:12px;background:#f5f7fb;color:#243447;font:inherit;text-align:left;cursor:pointer}button:disabled{opacity:1;cursor:default}.good{background:#dceedd;border-color:#398354}.bad{background:#fce2e2;border-color:#c54848}#next{background:#244b65;color:white;text-align:center}#next:disabled{opacity:.5}progress{width:100%;accent-color:#478b68}aside{background:#ede2fa;padding:16px;border-radius:12px;margin-bottom:16px}a{color:#244b65}h2{line-height:1.4}</style></head><body><header><h1>Koos või ilma?</h1><p>7. klass · B1 · Kaasütlev ja ilmaütlev</p></header><main><p><a href="index.html">← Avalehele</a></p><aside><b>Kellega? Millega? −ga</b> (hea sõbraga)<br><b>Kelleta? Milleta? −ta</b> (hea sõbrata)<br>Omadussõna on omastavas käändes.</aside><article><div id="status"></div><progress id="progress" max="20" value="0"></progress><h2 id="question"></h2><div id="options"></div><p id="feedback" aria-live="polite"></p><button id="next" disabled>Järgmine ülesanne</button></article></main><script>
+ <!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koos või ilma?</title>
+<style>
+*{box-sizing:border-box}
+body{font:18px Arial,sans-serif;background:#f0f4f8;color:#243447;margin:0}
+header{background:#244b65;color:white;padding:24px;text-align:center}
+main{max-width:760px;margin:24px auto;padding:16px}
+article{background:white;border-radius:20px;padding:24px;box-shadow:0 4px 12px #0001}
+button,input{display:block;width:100%;padding:16px;margin:12px 0;border:1px solid #ccd5df;border-radius:12px;background:#f5f7fb;color:#243447;font:inherit}
+button{cursor:pointer;text-align:left}
+button:disabled{opacity:1;cursor:default}
+.good{background:#dceedd;border-color:#398354}
+.bad{background:#fce2e2;border-color:#c54848}
+#next,#startBtn{background:#244b65;color:white;text-align:center}
+#next:disabled{opacity:.5}
+progress{width:100%;accent-color:#478b68}
+aside{background:#ede2fa;padding:16px;border-radius:12px;margin-bottom:16px}
+a{color:#244b65}
+h2{line-height:1.4}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>Koos või ilma?</h1>
+<p>7. klass · B1 · Kaasütlev ja ilmaütlev</p>
+</header>
+<main>
+<p><a href="index.html">← Avalehele</a></p>
+<aside>
+<b>Kellega? Millega? −ga</b> (hea sõbraga)<br>
+<b>Kelleta? Milleta? −ta</b> (hea sõbrata)<br>
+Omadussõna on omastavas käändes.
+</aside>
+
+<article id="start">
+<h2>Sisesta oma õpilase kood</h2>
+<input id="studentCode" maxlength="30" placeholder="Õpilase kood" autocomplete="off">
+<p id="message"></p>
+<button id="startBtn">Alusta mängu</button>
+</article>
+
+<article id="game" hidden>
+<div id="status"></div>
+<progress id="progress" max="20" value="0"></progress>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="feedback" aria-live="polite"></p>
+<p id="saveStatus" aria-live="polite"></p>
+<button id="next" disabled>Järgmine ülesanne</button>
+</article>
+</main>
+
+<script>
+const URL="https://script.google.com/a/macros/mjg.ee/s/AKfycbyljhlAYh208HyB8_TIgf0EQcLHAW3nJ45TjLwwb4AcbbImbaQdLOlGJq411tTFSnvTRQ/exec";
+
 const q=[
 ['Läksin nädalavahetusel kinno … .',['oma parima sõbraga','oma parimaga sõbraga','oma parimat sõpra'],0,'Kellega? Parima sõbraga.'],
 ['Ma ei kujuta oma elu ette … .',['muusikaga','muusikata','muusikast'],1,'Milleta? Muusikata.'],
@@ -19,5 +78,127 @@ const q=[
 ['Millega sa vabal ajal tegeled?',['Fotograafiast.','Fotograafiaga.','Fotograafiata.'],1,'Tegelema + millega?'],
 ['Ma ei taha reisile minna ilma … .',['oma vanematega','oma vanematest','oma vanemateta'],2,'Kelleta? Oma vanemateta.'],
 ['Kellega ta suhtleb?',['Erinevate inimestega.','Erinevatega inimestega.','Erinevate inimesteta.'],0,'Suhtlema + kellega?'],
-['Milline lause on õige?',['Ilma korralikuga ettevalmistuseta on raske eksamit sooritada.','Ilma korraliku ettevalmistuseta on raske eksamit sooritada.','Ilma korraliku ettevalmistusega on raske eksamit sooritada.'],1,'Omadussõna on omastavas käändes.']];
-let i=0,s=0;const el=id=>document.getElementById(id);function render(){el('status').textContent=`Ülesanne ${Math.min(i+1,q.length)}/${q.length} · Punktid: ${s}/${q.length}`;el('progress').value=i;el('options').replaceChildren();el('feedback').textContent='';if(i===q.length){el('question').textContent=`Tulemus: ${s}/${q.length} (${s*5}%)`;el('next').textContent='Mängi uuesti';el('next').disabled=false;return}const [question,opts,correct,explain]=q[i];el('question').textContent=question;el('next').disabled=true;el('next').textContent=i===q.length-1?'Vaata tulemust':'Järgmine ülesanne';opts.forEach((opt,j)=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{if(j===correct)s++;[...el('options').children].forEach((x,k)=>{x.disabled=true;if(k===correct)x.className='good';else if(k===j)x.className='bad'});el('feedback').textContent=(j===correct?'Tubli! Õige vastus! ':'Vale vastus. ')+explain;el('status').textContent=`Ülesanne ${i+1}/${q.length} · Punktid: ${s}/${q.length}`;el('progress').value=i+1;el('next').disabled=false};el('options').append(b)})}el('next').onclick=()=>{if(i===q.length){i=0;s=0}else i++;render()};render();</script></body></html>
+['Milline lause on õige?',['Ilma korralikuga ettevalmistuseta on raske eksamit sooritada.','Ilma korraliku ettevalmistuseta on raske eksamit sooritada.','Ilma korraliku ettevalmistusega on raske eksamit sooritada.'],1,'Omadussõna on omastavas käändes.']
+];
+
+let i=0,s=0,code='',startTime=0;
+let answers=[],errors=[],sent=false;
+const el=id=>document.getElementById(id);
+
+el('startBtn').onclick=()=>{
+code=el('studentCode').value.trim();
+if(!/^[A-Za-z0-9-]{1,30}$/.test(code)){
+el('message').textContent='Sisesta korrektne õpilase kood!';
+return;
+}
+i=0;
+s=0;
+answers=[];
+errors=[];
+sent=false;
+startTime=Date.now();
+el('start').hidden=true;
+el('game').hidden=false;
+el('saveStatus').textContent='';
+render();
+};
+
+async function saveResult(){
+if(sent)return;
+sent=true;
+el('next').disabled=true;
+el('saveStatus').textContent='Tulemuse saatmine...';
+
+const data={
+code:code,
+points:s,
+maximum:q.length,
+time:Math.round((Date.now()-startTime)/1000),
+answers:answers,
+errors:errors
+};
+
+try{
+await fetch(URL,{
+method:'POST',
+mode:'no-cors',
+headers:{'Content-Type':'text/plain'},
+body:JSON.stringify(data)
+});
+el('saveStatus').textContent='Tulemus saadetud. Salvestamist kontrollib õpetaja.';
+}catch(error){
+el('saveStatus').textContent='Saatmine ebaõnnestus. Teavita õpetajat.';
+}
+el('next').disabled=false;
+}
+
+function render(){
+el('status').textContent=`Ülesanne ${Math.min(i+1,q.length)}/${q.length} · Punktid: ${s}/${q.length}`;
+el('progress').value=i;
+el('options').replaceChildren();
+el('feedback').textContent='';
+
+if(i===q.length){
+el('question').textContent=`Tulemus: ${s}/${q.length} (${Math.round(s/q.length*100)}%)`;
+el('next').textContent='Mängi uuesti';
+saveResult();
+return;
+}
+
+const [question,opts,correct,explain]=q[i];
+el('question').textContent=question;
+el('next').disabled=true;
+el('next').textContent=i===q.length-1?'Vaata tulemust':'Järgmine ülesanne';
+
+opts.forEach((opt,j)=>{
+const b=document.createElement('button');
+b.textContent=opt;
+
+b.onclick=()=>{
+if(j===correct)s++;
+
+answers.push({
+nr:i+1,
+question:question,
+answer:opt,
+correct:j===correct
+});
+
+if(j!==correct){
+errors.push({
+nr:i+1,
+question:question,
+answer:opt,
+correctAnswer:opts[correct]
+});
+}
+
+[...el('options').children].forEach((x,k)=>{
+x.disabled=true;
+if(k===correct)x.className='good';
+else if(k===j)x.className='bad';
+});
+
+el('feedback').textContent=(j===correct?'Tubli! Õige vastus! ':'Vale vastus. ')+explain;
+el('status').textContent=`Ülesanne ${i+1}/${q.length} · Punktid: ${s}/${q.length}`;
+el('progress').value=i+1;
+el('next').disabled=false;
+};
+
+el('options').append(b);
+});
+}
+
+el('next').onclick=()=>{
+if(i===q.length){
+el('game').hidden=true;
+el('start').hidden=false;
+el('message').textContent='';
+}else{
+i++;
+render();
+}
+};
+</script>
+</body>
+</html>
